@@ -7,6 +7,10 @@ public class EmailNotifier implements Notifier {
 
 	@Override
 	public void send(String email) {
-		System.out.println(emailText + "is" + email );
+		System.out.println("Email to " + email + ": your order is ");
+	}
+
+	public void send(String email, double total) {
+		System.out.println("Email to " + email + ": your order is " + total);
 	}
 }
