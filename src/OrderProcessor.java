@@ -2,9 +2,9 @@ public class OrderProcessor {
     private final OrderRepository orderRepository;
     private final PriceCalculator priceCalculator;
     private final OrderValidator orderValidator;
-    private final EmailNotifier emailNotifier;
+    private final Notifier emailNotifier;
 
-    public OrderProcessor (OrderRepository orderRepository, PriceCalculator priceCalculator, OrderValidator orderValidator, EmailNotifier emailNotifier) {
+    public OrderProcessor (OrderRepository orderRepository, PriceCalculator priceCalculator, OrderValidator orderValidator, Notifier emailNotifier) {
         this.emailNotifier = emailNotifier;
         this.orderRepository = orderRepository;
         this.orderValidator = orderValidator;
@@ -19,6 +19,6 @@ public class OrderProcessor {
         double total = priceCalculator.calculate(price, quantity);
         orderRepository.save(customerEmail, total);
 
-        emailNotifier.send(customerEmail, total);
+        emailNotifier.send(customerEmail);
     }
 }
